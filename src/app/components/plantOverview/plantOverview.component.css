@@ -1,0 +1,85 @@
+.charts-row {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;          
+  flex-wrap: nowrap;
+}
+
+.charts-row > * {
+  flex: 1 1 0;        /* let each chart grow equally */
+}
+
+.warnings {
+  margin-top: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.warning {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-left: 4px solid #d12121;
+  background: #fff3f3;
+  color: #b00020;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.dates {
+  margin-bottom: 1rem;
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+  align-items: center;
+}
+
+.thresholds {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.threshold-group {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  height: fit-content;
+
+  padding: 1rem;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  background: #fafafa;
+}
+
+.threshold-group h3 {
+  margin: 0 0 0.5rem 0;
+  font-size: 1rem;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.input-row p-slider {
+  flex: 1;
+}
+
+.input-label {
+  width: 40px;          
+  font-weight: 500;
+  color: #444;
+}
+
+.input-row p-inputNumber {
+  flex: 1;
+  width: 100%;
+}

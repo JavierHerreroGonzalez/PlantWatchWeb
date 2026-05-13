@@ -1,0 +1,156 @@
+<h1>Plants Overview</h1>
+
+<div class="dates">
+  <h2>Date range:</h2>
+
+  <p-calendar
+    [(ngModel)]="startDate"
+    [showTime]="true"
+    [showIcon]="true"
+    [showButtonBar]="true"
+    dateFormat="dd/mm/yy">
+  </p-calendar>
+
+  to
+
+  <p-calendar
+    [(ngModel)]="endDate"
+    [showTime]="true"
+    [showIcon]="true"
+    [showButtonBar]="true"
+    dateFormat="dd/mm/yy">
+  </p-calendar>
+</div>
+
+<p-tabView [(activeIndex)]="activeTabIdx">
+  @for (rod of viewRods; track $index; let i = $index) {
+    <p-tabPanel [header]="rod.rod_id">
+      <div class="charts-row">
+        <div class="chart">
+          <line-chart [data]="rod.histArray" dataType="temp" [startDate]="startDate" [endDate]="endDate" [upperLimitTemp]="rod.plantData?.max_temp ?? 35" [lowerLimitTemp]="rod.plantData?.min_temp ?? 5"></line-chart>
+          
+          <div class="warnings" *ngIf="rod.tempWarnings.length > 0">
+            @for (w of rod.tempWarnings; track $index) {
+              <div class="warning">
+                {{ w.message }}
+                  
+                <p-button label="x" severity="danger" (onClick)="setNotificationFlag(rod.rod_id, w.field)"></p-button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="chart">
+          <line-chart [data]="rod.histArray" dataType="hum" [startDate]="startDate" [endDate]="endDate" [upperLimitHum]="rod.plantData?.max_hum ?? 3000" [lowerLimitHum]="rod.plantData?.min_hum ?? 2000"></line-chart>
+          
+          <div class="warnings" *ngIf="rod.humWarnings.length > 0">
+            @for (w of rod.humWarnings; track $index) {
+              <div class="warning">
+                {{ w.message }}
+                
+                <p-button label="x" severity="danger" (onClick)="setNotificationFlag(rod.rod_id, w.field)"></p-button>
+              </div>
+            }
+          </div>
+        </div>
+
+        <div class="chart">
+          <line-chart [data]="rod.histArray" dataType="light" [startDate]="startDate" [endDate]="endDate" [upperLimitLight]="rod.plantData?.max_light ?? 4000" [lowerLimitLight]="rod.plantData?.min_light ?? 1000"></line-chart>
+          <div class="warnings" *ngIf="rod.lightWarnings.length > 0">
+            @for (w of rod.lightWarnings; track $index) {
+              <div class="warning">
+                {{ w.message }}
+                <p-button label="x" severity="danger" (onClick)="setNotificationFlag(rod.rod_id, w.field)"></p-button>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <h1>Thresholds</h1>
+
+      <div class="thresholds">
+        <div class="threshold-group">
+          <h3>Temperature</h3>
+
+          <div class="input-row">
+            <span class="input-label">Max</span>
+            <p-inputNumber
+              [(ngModel)]="rod.plantData!.max_temp"
+              [showButtons]="true"
+              mode="decimal"
+              [min]="rod.plantData!.min_temp"
+              [max]="40" />
+          </div>
+
+          <div class="input-row">
+            <span class="input-label">Min</span>
+            <p-inputNumber
+              [(ngModel)]="rod.plantData!.min_temp"
+              [showButtons]="true"
+              mode="decimal"
+              [min]="0"
+              [max]="rod.plantData!.max_temp" />
+          </div>
+        </div>
+
+        <div class="threshold-group">
+          <h3>Humidity</h3>
+
+          <div class="input-row">
+            <span class="input-label">Max ({{ normalizeHum(rod.plantData!.max_hum) }}%)</span>
+            <p-slider
+              [ngModel]="normalizeHum(rod.plantData!.max_hum)"
+              (ngModelChange)="rod.plantData!.max_hum = denormalizeHum($event)"
+              [min]="normalizeHum(rod.plantData!.min_hum)"
+              [max]="100">
+            </p-slider>
+          </div>
+
+          <div class="input-row">
+            <span class="input-label">Min ({{ normalizeHum(rod.plantData!.min_hum) }}%)</span>
+            <p-slider
+              [ngModel]="normalizeHum(rod.plantData!.min_hum)"
+              (ngModelChange)="rod.plantData!.min_hum = denormalizeHum($event)"
+              [min]="0"
+              [max]="normalizeHum(rod.plantData!.max_hum)">
+            </p-slider>
+          </div>
+        </div>
+
+        <div class="threshold-group">
+          <h3>Light</h3>
+
+          <div class="input-row">
+            <span class="input-label">Max ({{ normalizeLight(rod.plantData!.max_light) }}%)</span>
+            <p-slider
+              [ngModel]="normalizeLight(rod.plantData!.max_light)"
+              (ngModelChange)="rod.plantData!.max_light = denormalizeLight($event)"
+              [min]="normalizeLight(rod.plantData!.min_light)"
+              [max]="100">
+            </p-slider>
+          </div>
+
+          <div class="input-row">
+            <span class="input-label">Min ({{ normalizeLight(rod.plantData!.min_light) }}%)</span>
+            <p-slider
+              [ngModel]="normalizeLight(rod.plantData!.min_light)"
+              (ngModelChange)="rod.plantData!.min_light = denormalizeLight($event)"
+              [min]="0"
+              [max]="normalizeLight(rod.plantData!.max_light)">
+            </p-slider>
+          </div>
+        </div>
+      </div>
+
+      <h2></h2>
+
+      <p-button label="Save Thresholds" (onClick)="saveThresholds(rod.plant_id, rod.plantData!)"></p-button>
+
+    </p-tabPanel>
+  }
+  
+</p-tabView>
+
+
+
