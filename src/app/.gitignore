@@ -1,7 +1,0 @@
-.firebase/
-.firebaserc
-firebase.json
-src/environments
-
-/node_modules
-/dist
