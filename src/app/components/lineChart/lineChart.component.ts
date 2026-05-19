@@ -37,8 +37,8 @@ export class LineChartComponent implements OnInit, OnChanges {
   private gray = '#bbbbbb';
   private black = '#000000';
 
-  private minHum = 2059;
-  private maxHum = 3000;
+  private minHum = 4095;
+  private maxHum = 500;
   private minLight = 0;
   private maxLight = 4095;
 
@@ -344,9 +344,11 @@ export class LineChartComponent implements OnInit, OnChanges {
   }
 
   private normalizeHum = (raw: number): number => {
-    const span = this.maxHum - this.minHum;
+    const percent = Math.round(
+      100 * (this.minHum - raw) / (this.minHum - this.maxHum)
+    );
 
-    return 100 * (raw - this.minHum) / span;
+    return Math.max(0, Math.min(100, percent));
   };
 
   private normalizeLight = (raw: number): number => {

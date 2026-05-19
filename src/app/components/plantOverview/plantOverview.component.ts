@@ -75,8 +75,8 @@ export class PlantOverview {
   private rodHistRef = ref(this.db, 'rod_hist');
   private notificationsRef = ref(this.db, 'notifications');
 
-  private minHum = 2059;
-  private maxHum = 3000;
+  private minHum = 4095;
+  private maxHum = 500;
   private minLight = 0;
   private maxLight = 4095;
 
@@ -263,16 +263,13 @@ export class PlantOverview {
   }
 
   normalizeHum(raw: number): number {
-    return Math.round(
-      100 * (raw - this.minHum) / (this.maxHum - this.minHum)
-    );
+    const percent = Math.round(100 * (this.minHum - raw) / (this.minHum - this.maxHum));
+    return Math.max(0, Math.min(100, percent));
   }
 
   denormalizeHum(percent: number): number {
-    return Math.round(
-      this.minHum +
-      (percent / 100) * (this.maxHum - this.minHum)
-    );
+    const p = Math.max(0, Math.min(100, percent));
+    return Math.round(this.minHum - (p / 100) * (this.minHum - this.maxHum));
   }
 
   normalizeLight(raw: number): number {
